@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL BARBER | Reserva tu Cita Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD/CD6Jk398zB7o1sH3XF62CjR6+6/W76S7P9Xl6J1S1D62G+e8B+3t5K1kK1kQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        
+                        'barber-dark': '#FFFFFF',       
+                        'barber-gold': '#000000',       
+                        'barber-red': '#B22222',        
+                        'barber-light-gray': '#F0F0F0', 
+                        'barber-dark-gray': '#333333',  
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        #hero .animate-on-entry,
+        .logo-animate-on-entry { 
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.8s ease-out, transform 1.8s ease-out;
+        }
+
+        #hero .animate-on-entry.is-visible,
+        .logo-animate-on-entry.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        #hero .animate-on-entry:nth-child(1) { transition-delay: 0.2s; } 
+        #hero .animate-on-entry:nth-child(2) { transition-delay: 0.6s; } 
+        #hero .animate-on-entry:nth-child(3) { transition-delay: 1.0s; } 
+
+        .logo-animate-on-entry { transition-delay: 0.1s; } 
+    </style>
+</head>
+
+<body class="bg-barber-dark text-barber-dark-gray"> 
+
+    <header class="bg-white/90 fixed w-full z-50 shadow-lg"> 
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center">
+                <a href="#" class="flex items-center">
+                    <img src="img/Logos/1764385612653.jpg" alt="DL BARBER Logo" class="h-12 mr-2 logo-animate-on-entry"> 
+                    </a>
+            </div>
+            
+            <div class="hidden sm:flex space-x-8">
+                <a href="#schedule" class="text-gray-700 hover:text-barber-red transition font-medium">Reservar</a> 
+                <a href="#services" class="text-gray-700 hover:text-barber-red transition font-medium">Servicios</a> 
+                <a href="#products" class="text-gray-700 hover:text-barber-red transition font-medium">Productos</a> 
+                <a href="#instagram" class="text-gray-700 hover:text-barber-red transition font-medium">Instagram</a> 
+                <a href="#contact" class="text-gray-700 hover:text-barber-red transition font-medium">Contacto</a> 
+            </div>
+            <div class="sm:hidden">
+                <button id="menu-button" class="text-gray-700 hover:text-barber-red text-2xl"> 
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden sm:hidden bg-white/95"> 
+            <a href="#schedule" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-barber-red">Reservar</a> 
+            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-barber-red">Servicios</a> 
+            <a href="#products" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-barber-red">Productos</a> 
+            <a href="#instagram" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-barber-red">Instagram</a> 
+            <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-barber-red">Contacto</a> 
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="relative h-screen flex items-center justify-center text-center overflow-hidden bg-cover bg-center" style="background-image: url('img/Logos/1764385612653.jpg');">
+            <div class="absolute inset-0 bg-black opacity-40"></div> 
+            <div class="relative z-10 p-6 max-w-4xl">
+                <h1 class="text-7xl sm:text-8xl font-black text-white mb-4 tracking-tight animate-on-entry"> 
+                    DL BARBER
+                </h1>
+                <p class="text-3xl sm:text-4xl text-gray-100 mb-10 font-light animate-on-entry"> 
+                    El Arte del Estilo Clásico
+                </p>
+                <a href="#schedule" class="inline-block px-10 py-4 bg-barber-red text-white text-xl font-bold rounded-full shadow-xl hover:bg-red-700 transition transform hover:scale-105 animate-on-entry">
+                    ¡Reserva tu Cita Ahora!
+                </a>
+            </div>
+        </section>
+
+        <section id="schedule" class="py-20 bg-barber-light-gray px-4"> 
+            <h2 class="text-5xl font-extrabold mb-8 text-center text-barber-gold animate-on-scroll">
+                Agenda tu Cita Hoy
+            </h2>
+            <p class="text-xl text-barber-dark-gray text-center mb-12 animate-on-scroll" style="transition-delay: 0.1s;">
+                Selecciona la hora. La reserva se confirmará a través de WhatsApp.
+            </p>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8 text-center animate-on-scroll" style="transition-delay: 0.2s;">
+                    <h3 class="text-2xl font-semibold text-barber-dark-gray mb-2">Horario de Hoy</h3>
+                    <p class="text-gray-500">9:00 AM - 8:00 PM</p>
+                </div>
+
+                <div id="schedule-container" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <p class="col-span-full text-center text-gray-500">Cargando horarios disponibles...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-white px-4"> 
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Nuestros Servicios ✨
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <div class="p-6 bg-barber-light-gray rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300 animate-on-scroll"> 
+                        <div class="text-6xl text-barber-red mb-4">
+                            <i class="fas fa-scissors"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2 text-barber-gold">Corte Clásico</h3>
+                        <p class="text-barber-dark-gray text-lg">
+                            Un corte impecable, desde el desvanecido tradicional hasta el pompadour. Incluye lavado y peinado.
+                        </p>
+                        <p class="text-2xl font-extrabold text-barber-gold mt-4">$20.000 COP</p>
+                    </div>
+
+                    <div class="p-6 bg-barber-light-gray rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300 animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="text-6xl text-barber-red mb-4">
+                            <i class="fas fa-beard"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2 text-barber-gold">Barba + Corte</h3>
+                        <p class="text-barber-dark-gray text-lg">
+                            Informacion: si solo quieres barba el costo seria de $8.000.
+                        </p>
+                        <p class="text-2xl font-extrabold text-barber-gold mt-4">$20.000 / $8.000 COP</p>
+                    </div>
+
+                    <div class="p-6 bg-barber-light-gray rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300 animate-on-scroll" style="transition-delay: 0.4s;"> 
+                        <div class="text-6xl text-barber-red mb-4">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2 text-barber-gold">Paquete Completo</h3>
+                        <p class="text-barber-dark-gray text-lg">
+                            Corte de cabello y arreglo de barba con cejas.
+                        </p>
+                        <p class="text-2xl font-extrabold text-barber-gold mt-4">$25.000 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-20 bg-barber-light-gray px-4"> 
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Galería de Estilos ✂️
+                </h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-2xl animate-on-scroll"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Cortes/Captura\ de\ pantalla\ 2025-11-25\ 181318.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Corte 7</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Corte moderno en Colombia </p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Cortes/Captura\ de\ pantalla\ 2025-11-26\ 131456.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Low Fade</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Es un corte versatil limpio y profesional que se adapta muy bien a la forma de la cabeza y diferentes</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Cortes/Captura\ de\ pantalla\ 2025-12-02\ 213723.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Cuadros Altos</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Este es un devanecido medio alto con textura y rizos en la parte superior</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Cortes/Captura\ de\ pantalla\ 2025-12-02\ 213616.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Jeison Murillo</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Ex Jugador de la seleccion Colombia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-20 bg-white px-4"> 
+            <div class="max-w-7xl mx-auto mb-20">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Catálogo de Productos 🧴
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Productos/Captura\ de\ pantalla\ 2025-11-28\ 223533.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Twists Sponge Brush</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Mas usado para cabello afro.</p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Productos/Captura\ de\ pantalla\ 2025-11-28\ 223647.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Aceite de Barba</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Hidrata y suaviza.</p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Productos/Captura\ de\ pantalla\ 2025-11-28\ 223942.png');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Cera Capilar Red One</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Acabado brillante y fijacion fuerte.</p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Productos/1764182566742.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1">Muy pronto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="max-w-7xl mx-auto mb-20">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Catálogo de Zapatos 👟 (24 Modelos)
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660836.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Zapatilla Chunky</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660838.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Lacoste T-Clip</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660842.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Air Force 1</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660845.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Louis Vuitton (Inspiración)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.4s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660848.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Skater Luxury LV (Inspiración)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.5s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660852.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Air Jordan 4 (Black and Red)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.6s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660856.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Alphafly (o similar de running de élite)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.7s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660861.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Zoom Pegasus</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.8s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660864.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Adidas Campus o Modelo Clásico de Skate/Lifestyle</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.9s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660867.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Chancla/Sandalia Slide Monogram (Louis Vuitton Inspiración)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.0s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660869.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Retro-Pop Pastel</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660873.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Adidas Samba</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660876.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Air Jordan 1 Low</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660880.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Dolce & Gabbana (DG)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.4s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660883.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Zoom P-6000</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.5s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660886.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Air Max Fusion</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.6s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660890.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Nike Air Force 1 Low (Triple White)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.7s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660895.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Adidas Retro-Pop</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.8s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Zapatos/1764182660900.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Adidas Campus</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 1.9s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/placeholder-shoe-20.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 2.0s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/placeholder-shoe-21.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 2.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/placeholder-shoe-22.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 2.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/placeholder-shoe-23.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 2.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/placeholder-shoe-24.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Coming soon</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto mb-20">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Catálogo de Camisas 👕 (5 Modelos)
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Camisas/1764182774408.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Camisa de la Seleccion Colombia</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Camisas/1764182774412.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Camisa del Deportivo Cali</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Camisas/1764182774417.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Camisa del Atletico Nacional</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Camisas/1764182774420.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Camisa ONE</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.4s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/Camisas/1764182774424.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Camisa Clásica </h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-extrabold mb-16 text-center text-barber-gold border-b border-barber-red pb-4 animate-on-scroll">
+                    Catálogo de Gorras 🧢 (5 Modelos)
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/GORRAS/1764182822623.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Gorra New Era 59FIFTY de Los Angeles Dodgers.</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.1s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/GORRAS/1764182822626.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Gorra Snapback (V)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.2s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/GORRAS/1764182822628.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Gorra New Era 59FIFTY del equipo de béisbol Los Angeles Dodgers (Black)</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.3s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/GORRAS/1764182822638.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Gorra Nike SB Snapback</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="bg-barber-light-gray rounded-xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 0.4s;"> 
+                        <div class="haircut-image-container h-60 bg-cover bg-center" style="background-image: url('img/GORRAS/1764182822641.jpg');">
+                            <div class="w-full h-full bg-black bg-opacity-10"></div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-barber-gold">Gorra Marlins (Turquesa/Negro) con Logo Script.</h3>
+                            <p class="text-barber-dark-gray text-sm mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="instagram" class="py-20 bg-barber-light-gray px-4 text-center"> 
+            <div class="max-w-4xl mx-auto animate-on-scroll">
+                <div class="bg-white p-10 rounded-xl shadow-2xl border-t-4 border-barber-red">
+                    <h2 class="text-5xl font-extrabold mb-4 text-barber-gold">
+                        Síguenos en Instagram 📸
+                    </h2>
+                    <p class="text-xl text-barber-dark-gray mb-8">
+                        Mantente al día con nuestros últimos cortes, productos exclusivos y promociones. ¡Inspírate con el estilo DL BARBER!
+                    </p>
+                    <a href="https://www.instagram.com/dl_barber_club/" target="_blank" class="inline-block px-8 py-4 bg-barber-red text-white text-xl font-bold rounded-full shadow-lg hover:bg-red-700 transition transform hover:scale-105">
+                        <i class="fab fa-instagram mr-2"></i> @DLBARBER
+                    </a>
+                    <p class="text-sm text-gray-400 mt-4">
+                        Nuestro instagram
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer id="contact" class="bg-barber-dark py-16 px-4 border-t border-gray-300"> 
+        <div class="max-w-5xl mx-auto text-center animate-on-scroll">
+            <h2 class="text-4xl font-bold mb-4 text-barber-red">Contáctanos</h2>
+            <p class="text-barber-dark-gray text-xl mb-8">
+                Estamos ubicados en Santander de Quilichao.
+            </p>
+
+            <div class="mt-12 text-gray-500">
+                <p>Dirección: Cl. 3ª # 17-70, Santander de Quilichao, Cauca</p>
+                <p>Teléfono: +573218017863</p>
+                <p class="mt-4 text-sm">&copy; 2025 DL BARBER. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[100] opacity-0 pointer-events-none p-4 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-sm p-6 rounded-xl shadow-2xl transform scale-95 transition-transform duration-300"> 
+            <h3 id="modal-title" class="text-2xl font-bold mb-4 text-barber-gold">Título</h3>
+            <p id="modal-message" class="text-barber-dark-gray mb-6">Mensaje</p>
+            <input type="text" id="modal-input" placeholder="Tu Nombre o Apodo" class="w-full p-3 bg-barber-light-gray border border-barber-gold rounded-lg mb-4 text-barber-gold hidden"> 
+            <div class="flex justify-end space-x-3">
+                <button id="modal-cancel" class="px-4 py-2 bg-gray-400 text-barber-gold rounded-lg hover:bg-gray-500 transition hidden">Cancelar</button> 
+                <button id="modal-confirm" class="px-4 py-2 bg-barber-red text-white font-semibold rounded-lg hover:bg-red-700 transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const WHATSAPP_NUMBER = '573218017863'; 
+
+        
+        let selectedSlot = null;
+
+        
+        const scheduleContainer = document.getElementById('schedule-container');
+        const modal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalInput = document.getElementById('modal-input');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const modalCancel = document.getElementById('modal-cancel');
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+
+      
+
+        function showModal(title, message, showInput = false, confirmText = 'Aceptar', onConfirm = hideModal) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modalConfirm.textContent = confirmText;
+            
+            if (showInput) {
+                modalInput.classList.remove('hidden');
+                modalCancel.classList.remove('hidden');
+                modalInput.value = ''; 
+                modalInput.classList.remove('border-barber-red'); 
+                modalInput.placeholder = "Tu Nombre o Apodo";
+            } else {
+                modalInput.classList.add('hidden');
+                modalCancel.classList.add('hidden');
+            }
+
+            
+            modalConfirm.onclick = () => {
+                const clientName = modalInput.value.trim();
+                if (showInput && clientName.length < 3) {
+                     modalInput.placeholder = "¡Nombre requerido (mín. 3 letras)!";
+                     modalInput.classList.add('border-barber-red');
+                     return;
+                }
+                
+                hideModal();
+                onConfirm(clientName);
+            };
+            
+            
+            modalCancel.onclick = hideModal;
+
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+            if (showInput) modalInput.focus();
+        }
+
+        function hideModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+
+        function generateTimeSlots() {
+            const slots = [];
+            let currentHour = 9;
+            let currentMinute = 0;
+            const endHour = 20;
+
+            while (currentHour <= endHour) {
+                const hour24 = currentHour.toString().padStart(2, '0');
+                const minuteStr = currentMinute.toString().padStart(2, '0');
+                const timeKey24 = `${hour24}:${minuteStr}`;
+                
+                
+                const hour12 = currentHour > 12 ? currentHour - 12 : currentHour;
+                const period = currentHour >= 12 ? 'PM' : 'AM';
+                const displayTime = `${hour12}:${minuteStr} ${period}`;
+                
+                slots.push({ key: timeKey24, display: displayTime });
+
+                
+                currentMinute += 30;
+                if (currentMinute >= 60) {
+                    currentMinute -= 60;
+                    currentHour++;
+                }
+                
+                
+                if (currentHour === 20 && currentMinute > 0) break;
+            }
+            return slots;
+        }
+        function renderSchedule(slots) {
+            scheduleContainer.innerHTML = ''; 
+            
+            if (slots.length === 0) {
+                scheduleContainer.innerHTML = '<p class="col-span-full text-center text-barber-red">Error al generar horarios.</p>';
+                return;
+            }
+
+            slots.forEach(slot => {
+                const button = document.createElement('button');
+                
+                
+                let classes = 'p-3 rounded-xl font-bold transition duration-200 shadow-lg';
+                classes += ' bg-barber-gold text-white hover:bg-barber-dark-gray hover:scale-105'; // Botones negros con texto blanco
+                
+                
+                button.onclick = () => showBookingModal(slot);
+                button.title = 'Haga clic para iniciar la reserva por WhatsApp';
+                
+                button.className = classes;
+                button.textContent = slot.display;
+                scheduleContainer.appendChild(button);
+            });
+        }
+        function showBookingModal(slot) {
+            selectedSlot = slot;
+            showModal(
+                "Confirma tu Reserva", 
+                `Estás a punto de reservar para las *${slot.display}*. Ingresa tu nombre para continuar con WhatsApp.`, 
+                true, 
+                'Continuar a WhatsApp', 
+                sendWhatsAppBooking 
+            );
+        }
+        function sendWhatsAppBooking(clientName) {
+            if (!selectedSlot) return;
+            const time = selectedSlot.display;
+            const date = new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            let message = `¡Hola DL BARBER! 👋%0A`;
+            message += `Quiero hacer una reserva.%0A%0A`;
+            message += `*Detalles de la Cita:*%0A`;
+            message += `*Nombre:* ${clientName}%0A`;
+            message += `*Día:* Hoy, ${date}%0A`;
+            message += `*Hora:* ${time}%0A%0A`;
+            message += `Por favor, confirma la disponibilidad.`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            setTimeout(() => {
+                showModal(
+                    "¡Reserva Iniciada! 📲", 
+                    `Hemos abierto WhatsApp. Envía el mensaje pre-escrito a DL BARBER para confirmar la reserva de *${clientName}* a las *${time}*. ¡Gracias!`,
+                    false, 
+                    'Aceptar'
+                );
+            }, 300); 
+        }
+        function initializeSchedule() {
+            const slots = generateTimeSlots();
+            renderSchedule(slots);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSchedule();
+            setTimeout(() => {
+                document.querySelector('.logo-animate-on-entry').classList.add('is-visible');
+                document.querySelectorAll('#hero .animate-on-entry').forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }, 100);
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1
+            });
+            document.querySelectorAll('section .animate-on-scroll, footer .animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
